@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Badrut Tamam Salimi — Senior Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-2: #3a3a3a;
+    --ink-3: #6b6b6b;
+    --paper: #f7f4ef;
+    --paper-2: #edeae4;
+    --red: #c0392b;
+    --red-light: #e8d5d3;
+    --gold: #b8860b;
+    --white: #ffffff;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --max: 1100px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247, 244, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--paper-2);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    transition: background var(--transition) !important;
+  }
+  .nav-cta:hover { background: var(--red) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 120px 2rem 4rem;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-left { }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--red-light);
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition);
+    border: none;
+  }
+  .btn-primary { background: var(--ink); color: var(--white); }
+  .btn-primary:hover { background: var(--red); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--paper-2);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideIn 0.6s forwards;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .stat-card:nth-child(2) { animation-delay: 0.25s; }
+  .stat-card:nth-child(3) { animation-delay: 0.4s; }
+  .stat-card:nth-child(4) { animation-delay: 0.55s; }
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .stat-icon {
+    width: 44px; height: 44px;
+    background: var(--paper);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .stat-content { }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: var(--max); margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); border-top: 1px solid var(--paper-2); border-bottom: 1px solid var(--paper-2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 600; }
+  .about-links { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .about-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--paper-2);
+    padding-bottom: 2px;
+    transition: all var(--transition);
+  }
+  .about-link:hover { color: var(--red); border-color: var(--red); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .skill-chip {
+    background: var(--paper);
+    border: 1px solid var(--paper-2);
+    border-radius: 4px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .skill-chip strong { display: block; font-size: 0.7rem; color: var(--red); font-family: var(--mono); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--paper-2);
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    background: var(--white);
+    border: 2px solid var(--paper-2);
+    border-radius: 50%;
+    transition: all var(--transition);
+  }
+  .timeline-item:hover .timeline-dot {
+    border-color: var(--red);
+    background: var(--red);
+  }
+  .timeline-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .timeline-company {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .timeline-period {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+  }
+  .timeline-role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+  .timeline-achievements { list-style: none; }
+  .timeline-achievements li {
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    padding: 0.4rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--paper-2);
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+    transition: border-color var(--transition);
+  }
+  .timeline-item:hover .timeline-achievements li { border-color: var(--red-light); }
+  .timeline-achievements li strong { color: var(--ink); font-weight: 600; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); border-top: 1px solid var(--paper-2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .project-card {
+    background: var(--paper);
+    border: 1px solid var(--paper-2);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: all var(--transition);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .project-card:hover { border-color: var(--red-light); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+  .project-company {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    background: var(--white);
+    border: 1px solid var(--paper-2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+  }
+
+  /* ── BLOG ── */
+  #blog { background: var(--paper); border-top: 1px solid var(--paper-2); }
+  .blog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--paper-2);
+    border-radius: 8px;
+    padding: 2rem;
+    text-decoration: none;
+    display: block;
+    transition: all var(--transition);
+  }
+  .blog-card:hover { border-color: var(--red-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+  .blog-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+  .blog-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+  }
+  .blog-excerpt {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .blog-meta {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    font-weight: 500;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .blog-coming {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    border: 1px dashed var(--paper-2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ink); color: var(--white); }
+  #contact .section-label { color: var(--red-light); }
+  #contact .section-title { color: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-desc { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all var(--transition);
+  }
+  .contact-item:hover { background: rgba(192,57,43,0.2); border-color: var(--red); }
+  .contact-item-icon { font-size: 1.2rem; }
+  .contact-item-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); font-family: var(--mono); letter-spacing: 0.05em; }
+  .contact-item-value { font-size: 0.9rem; color: var(--white); font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; }
+  .form-input, .form-textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    transition: border-color var(--transition);
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--red); }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--red);
+    color: var(--white);
+    padding: 0.85rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: #a93226; }
+  .form-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    color: rgba(255,255,255,0.3);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    letter-spacing: 0.03em;
+  }
+  footer span { color: var(--red); }
+
+  /* ── CV DOWNLOAD BANNER ── */
+  .cv-banner {
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+    padding: 0.75rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .cv-banner a {
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-right { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* ── FADE IN ON SCROLL ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- CV BANNER -->
+<div class="cv-banner">
+  📄 Available for international & remote roles &nbsp;·&nbsp;
+  <a href="Tamam_Salimi_CV_v3_ATS.docx" download>Download CV</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Tamam<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Open to opportunities</div>
+    <h1>Building systems<br/>that <em>scale</em><br/>and endure.</h1>
+    <p class="hero-desc">
+      Senior Software Engineer with 10+ years delivering high-concurrency distributed systems across fintech, banking, and digital commerce. Based in Indonesia — building for the world.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-content">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Years of professional experience</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏦</div>
+      <div class="stat-content">
+        <div class="stat-number">Fintech</div>
+        <div class="stat-label">Banking, payments & wallet systems</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">☁️</div>
+      <div class="stat-content">
+        <div class="stat-number">AWS · Azure · GCP</div>
+        <div class="stat-label">Multi-cloud infrastructure</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌏</div>
+      <div class="stat-content">
+        <div class="stat-number">Remote-ready</div>
+        <div class="stat-label">Open to international relocation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <div class="section-label">// About me</div>
+        <h2 class="section-title">Engineer. Architect.<br/>Problem Solver.</h2>
+        <p>
+          I'm <strong>Badrut Tamam Salimi</strong>, a Senior Software Engineer from Indonesia with a decade of experience building the systems that power digital finance — from national payment infrastructure to AI-driven product engines.
+        </p>
+        <p>
+          I've delivered <strong>end-to-end platforms as an individual contributor</strong> — provisioning AWS infrastructure solo with Terraform, designing event-driven engagement systems at scale, and shipping payment microservices for Indonesia's national BI-FAST network.
+        </p>
+        <p>
+          My stack is deep: <strong>Java, Golang, cloud-native AWS, Kubernetes, PostgreSQL</strong>, and increasingly AI tooling. I care about reliability, clean architecture, and systems that don't break under pressure.
+        </p>
+        <div class="about-links">
+          <a href="https://github.com/tamamsalimi" class="about-link" target="_blank">⬡ GitHub</a>
+          <a href="https://linkedin.com/in/tamam-assalimi" class="about-link" target="_blank">in LinkedIn</a>
+          <a href="Tamam_Salimi_CV_v3_ATS.docx" class="about-link" download>↓ Download CV</a>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:1.25rem;">// Core skills</div>
+        <div class="skills-grid">
+          <div class="skill-chip"><strong>Backend</strong>Java · Golang · Spring Boot · Quarkus</div>
+          <div class="skill-chip"><strong>Cloud</strong>AWS · Azure · GCP · Terraform</div>
+          <div class="skill-chip"><strong>Databases</strong>PostgreSQL · Cassandra · Redis · DynamoDB</div>
+          <div class="skill-chip"><strong>Architecture</strong>Microservices · Event-driven · Serverless</div>
+          <div class="skill-chip"><strong>DevOps</strong>Kubernetes · Docker · CI/CD · GitLab</div>
+          <div class="skill-chip"><strong>Payments</strong>Wallets · Gateways · Card Networks</div>
+          <div class="skill-chip"><strong>Observability</strong>Grafana · ELK · RCA · JMeter</div>
+          <div class="skill-chip"><strong>AI Tools</strong>Copilot · OpenAI API · Lovable</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">// Career timeline</div>
+      <h2 class="section-title">10 years. 6 companies.<br/>Countless systems shipped.</h2>
+    </div>
+    <div class="timeline fade-up">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">INDICO</span>
+          <span class="timeline-period">Jan 2022 – Present</span>
+        </div>
+        <div class="timeline-role">Senior Software Engineer</div>
+        <ul class="timeline-achievements">
+          <li><strong>Engage Platform</strong> — Built customer engagement platform solo: segmentation engine, campaign orchestration, Meta API integration, event-driven architecture for high-volume messaging.</li>
+          <li><strong>AWS Infrastructure</strong> — Single-handedly provisioned full AWS stack using Terraform & Terragrunt across all environments.</li>
+          <li><strong>Game Distribution Platform</strong> — Re-architected to Go + AWS Lambda for serverless, high-throughput fulfilment.</li>
+          <li><strong>AI Subscription Engine</strong> — AI-powered lifecycle automation for subscription management and cost estimation.</li>
+          <li><strong>Core Billing Service</strong> — Central billing engine for subscription and usage-based charges.</li>
+          <li><strong>DFE-One / OCR Platform</strong> — Field data digitization system for agricultural data management.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">CIMB NIAGA</span>
+          <span class="timeline-period">2021 – 2022</span>
+        </div>
+        <div class="timeline-role">IT Analyst (Software Engineer)</div>
+        <ul class="timeline-achievements">
+          <li><strong>BI-FAST Microservices</strong> — Delivered real-time interbank payment services compliant with Bank Indonesia's national payment standard using Spring Boot on OpenShift.</li>
+          <li>Production incident triaging, RCA, and MTTR reduction through improved observability practices.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">AIA Singapore</span>
+          <span class="timeline-period">2019 – 2021</span>
+        </div>
+        <div class="timeline-role">Java Software Developer</div>
+        <ul class="timeline-achievements">
+          <li><strong>Cloud Migration</strong> — Led end-to-end on-premise to Azure Kubernetes Service (AKS) migration with CI/CD and Key Vault integration.</li>
+          <li>Backend services for insurance notifications and rewards — Spring Boot, Hibernate, myBatis.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">JD.ID</span>
+          <span class="timeline-period">2018 – 2019</span>
+        </div>
+        <div class="timeline-role">Java Software Developer</div>
+        <ul class="timeline-achievements">
+          <li><strong>Payment Platform</strong> — Built Payment Core, Channel & Cashier page (Spring Boot microservices + Angular frontend). Full card flow: auth, capture, void, refund, settlement.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">EMERIO NTT</span>
+          <span class="timeline-period">2017 – 2018</span>
+        </div>
+        <div class="timeline-role">Java Developer</div>
+        <ul class="timeline-achievements">
+          <li><strong>AXWAY API Gateway (HA)</strong> — Delivered enterprise API gateway with high-availability architecture and multi-cluster Cassandra storage for fault-tolerant token management.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">MII METRODATA</span>
+          <span class="timeline-period">2015 – 2017</span>
+        </div>
+        <div class="timeline-role">Junior Java Developer</div>
+        <ul class="timeline-achievements">
+          <li>Enterprise backend services using Spring MVC, Hibernate, MyBatis, Oracle DB. Foundation in PL/SQL and system architecture.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">// Key projects</div>
+      <h2 class="section-title">Platforms built.<br/>Problems solved.</h2>
+    </div>
+    <div class="projects-grid fade-up">
+
+      <div class="project-card">
+        <div class="project-icon">📣</div>
+        <div class="project-company">INDICO</div>
+        <div class="project-name">Engage Platform</div>
+        <p class="project-desc">End-to-end customer engagement system — audience segmentation, campaign orchestration, and Meta API integration. Event-driven, stateless architecture for high-volume message delivery.</p>
+        <div class="project-tags">
+          <span class="tag">Event-Driven</span><span class="tag">Meta API</span><span class="tag">Kafka</span><span class="tag">Microservices</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">☁️</div>
+        <div class="project-company">INDICO</div>
+        <div class="project-name">AWS Infrastructure (Solo)</div>
+        <p class="project-desc">Single-handedly provisioned and managed the complete AWS cloud infrastructure — networking, compute, storage, and cross-environment service dependencies.</p>
+        <div class="project-tags">
+          <span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Terragrunt</span><span class="tag">IaC</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🎮</div>
+        <div class="project-company">INDICO</div>
+        <div class="project-name">Game Distribution Platform</div>
+        <p class="project-desc">Digital game top-up and voucher distribution engine, re-architected from monolith to Go + AWS Lambda for serverless, high-throughput fulfilment at scale.</p>
+        <div class="project-tags">
+          <span class="tag">Golang</span><span class="tag">AWS Lambda</span><span class="tag">Serverless</span><span class="tag">High-TPS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🤖</div>
+        <div class="project-company">INDICO</div>
+        <div class="project-name">AI Subscription Engine</div>
+        <p class="project-desc">AI-powered core engine automating subscription lifecycle management — timeline estimation, infrastructure cost projection, and revenue forecasting to reduce manual effort.</p>
+        <div class="project-tags">
+          <span class="tag">AI</span><span class="tag">OpenAI</span><span class="tag">Automation</span><span class="tag">Spring Boot</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🏦</div>
+        <div class="project-company">CIMB NIAGA</div>
+        <div class="project-name">BI-FAST Payment Microservices</div>
+        <p class="project-desc">Real-time interbank transfer and proxy services for Indonesia's national BI-FAST payment standard, deployed on OpenShift with Oracle DB via Spring Boot.</p>
+        <div class="project-tags">
+          <span class="tag">Spring Boot</span><span class="tag">OpenShift</span><span class="tag">BI-FAST</span><span class="tag">Oracle</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">💳</div>
+        <div class="project-company">JD.ID</div>
+        <div class="project-name">End-to-End Payment Platform</div>
+        <p class="project-desc">Full payment infrastructure: Payment Core, Channel, and Cashier page with Spring Boot microservices backend and Angular frontend. Complete card transaction lifecycle with idempotency.</p>
+        <div class="project-tags">
+          <span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">Payments</span><span class="tag">Microservices</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">// Technical writing</div>
+      <h2 class="section-title">Thoughts on engineering,<br/>architecture & craft.</h2>
+    </div>
+    <div class="blog-grid fade-up">
+
+      <a href="#" class="blog-card">
+        <div class="blog-tag">Architecture</div>
+        <div class="blog-title">How I built a concurrency-safe wallet engine with PostgreSQL stored procedures</div>
+        <p class="blog-excerpt">Deep dive into ACID-safe top-up, deduct, and refund flows — preventing duplicate histories and handling high-TPS traffic without distributed locks.</p>
+        <div class="blog-meta">Coming soon <span class="blog-coming">Draft</span></div>
+      </a>
+
+      <a href="#" class="blog-card">
+        <div class="blog-tag">Infrastructure</div>
+        <div class="blog-title">Provisioning production AWS infrastructure solo with Terraform & Terragrunt</div>
+        <p class="blog-excerpt">Lessons learned from being the only engineer responsible for a full cloud stack — structure, pitfalls, and patterns that saved me.</p>
+        <div class="blog-meta">Coming soon <span class="blog-coming">Draft</span></div>
+      </a>
+
+      <a href="#" class="blog-card">
+        <div class="blog-tag">Distributed Systems</div>
+        <div class="blog-title">Event-driven architecture for large-scale messaging: stateless workers and pending queues</div>
+        <p class="blog-excerpt">How the Engage platform handles millions of campaign messages reliably using Kafka, stateless consumers, and careful failure handling.</p>
+        <div class="blog-meta">Coming soon <span class="blog-coming">Draft</span></div>
+      </a>
+
+      <a href="#" class="blog-card">
+        <div class="blog-tag">Career</div>
+        <div class="blog-title">From junior dev to senior engineer in Indonesia: what actually matters</div>
+        <p class="blog-excerpt">10 years of lessons — what skills, habits, and decisions made the biggest difference in my growth as an engineer.</p>
+        <div class="blog-meta">Coming soon <span class="blog-coming">Draft</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid fade-up">
+      <div>
+        <div class="section-label">// Let's talk</div>
+        <h2 class="section-title">Open to the<br/>right opportunity.</h2>
+        <p class="contact-desc">
+          I'm actively looking for senior engineering roles — remote or with international relocation. If you're building something ambitious and need someone who can own complex systems end-to-end, let's talk.
+        </p>
+        <div class="contact-items">
+          <a href="mailto:tamam.assalimi@gmail.com" class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">tamam.assalimi@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/tamam-assalimi" target="_blank" class="contact-item">
+            <span class="contact-item-icon">💼</span>
+            <div>
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-value">linkedin.com/in/tamam-assalimi</div>
+            </div>
+          </a>
+          <a href="https://github.com/tamamsalimi" target="_blank" class="contact-item">
+            <span class="contact-item-icon">⬡</span>
+            <div>
+              <div class="contact-item-label">GitHub</div>
+              <div class="contact-item-value">github.com/tamamsalimi</div>
+            </div>
+          </a>
+          <a href="Tamam_Salimi_CV_v3_ATS.docx" download class="contact-item">
+            <span class="contact-item-icon">📄</span>
+            <div>
+              <div class="contact-item-label">Resume</div>
+              <div class="contact-item-value">Download CV (ATS format)</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">YOUR NAME</label>
+            <input type="text" class="form-input" placeholder="John Smith" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL</label>
+            <input type="email" class="form-input" placeholder="john@company.com" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">COMPANY / ROLE</label>
+            <input type="text" class="form-input" placeholder="e.g. Stripe — Senior Backend Engineer"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">MESSAGE</label>
+            <textarea class="form-textarea" placeholder="Tell me about the opportunity or what you're building..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+          <p class="form-note">Or email directly: tamam.assalimi@gmail.com</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Badrut Tamam Salimi</span> · Built with purpose · Jakarta, Indonesia</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Contact form — opens mailto as fallback
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.querySelector('input[type=text]').value;
+    const email = form.querySelector('input[type=email]').value;
+    const company = form.querySelectorAll('input[type=text]')[1].value;
+    const msg = form.querySelector('textarea').value;
+    const subject = encodeURIComponent(`Opportunity from ${name}${company ? ' @ ' + company : ''}`);
+    const body = encodeURIComponent(`Hi Tamam,\n\n${msg}\n\nFrom: ${name}\nEmail: ${email}${company ? '\nCompany/Role: ' + company : ''}`);
+    window.location.href = `mailto:tamam.assalimi@gmail.com?subject=${subject}&body=${body}`;
+  }
+</script>
+
+</body>
+</html>
